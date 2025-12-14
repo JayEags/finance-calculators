@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Paycheck Frequency Comparison Calculator</title>
   <meta name="description" content="Compare weekly, biweekly, and monthly paychecks to see how your income changes.">
+  <meta name="keywords" content="paycheck calculator, salary calculator, weekly pay, biweekly pay, monthly pay, finance calculator">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body {
@@ -45,24 +46,4 @@ function calculate() {
   const wage = parseFloat(document.getElementById("wage").value);
   const hours = parseFloat(document.getElementById("hours").value);
 
-  if (!wage || !hours) {
-    document.getElementById("output").innerHTML = "Please enter valid numbers.";
-    return;
-  }
-
-  const weekly = wage * hours;
-  const biweekly = weekly * 2;
-  const monthly = weekly * 52 / 12;
-  const yearly = weekly * 52;
-
-  document.getElementById("output").innerHTML = `
-    <strong>Weekly:</strong> $${weekly.toFixed(2)}<br>
-    <strong>Biweekly:</strong> $${biweekly.toFixed(2)}<br>
-    <strong>Monthly:</strong> $${monthly.toFixed(2)}<br>
-    <strong>Yearly:</strong> $${yearly.toFixed(2)}
-  `;
-}
-</script>
-
-</body>
-</html>
+  if (!wage || !hours)
