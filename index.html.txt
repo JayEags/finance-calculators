@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Paycheck Frequency Comparison Calculator</title>
+  <meta name="description" content="Compare weekly, biweekly, and monthly paychecks to see how your income changes.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    input, button {
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .result {
+      background: #f4f4f4;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Paycheck Frequency Comparison Calculator</h1>
+<p>Enter your hourly wage and hours worked per week to compare different pay schedules.</p>
+
+<label>Hourly Wage ($)</label>
+<input type="number" id="wage" placeholder="e.g. 25">
+
+<label>Hours Worked Per Week</label>
+<input type="number" id="hours" placeholder="e.g. 40">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="output"></div>
+
+<script>
+function calculate() {
+  const wage = parseFloat(document.getElementById("wage").value);
+  const hours = parseFloat(document.getElementById("hours").value);
+
+  if (!wage || !hours) {
+    document.getElementById("output").innerHTML = "Please enter valid numbers.";
+    return;
+  }
+
+  const weekly = wage * hours;
+  const biweekly = weekly * 2;
+  const monthly = weekly * 52 / 12;
+  const yearly = weekly * 52;
+
+  document.getElementById("output").innerHTML = `
+    <strong>Weekly:</strong> $${weekly.toFixed(2)}<br>
+    <strong>Biweekly:</strong> $${biweekly.toFixed(2)}<br>
+    <strong>Monthly:</strong> $${monthly.toFixed(2)}<br>
+    <strong>Yearly:</strong> $${yearly.toFixed(2)}
+  `;
+}
+</script>
+
+</body>
+</html>
